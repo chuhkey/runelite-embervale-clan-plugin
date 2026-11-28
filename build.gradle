@@ -1,0 +1,44 @@
+// Standalone build for the public Embervale plugin repository, in the Plugin Hub's standard
+// layout (runelite/example-plugin). With build=standard in runelite-plugin.properties the Plugin
+// Hub replaces this file and settings.gradle with its own when it builds the plugin.
+//
+// Generated from the private Embervale monorepo by `./gradlew :plugin:exportPublicRepo`.
+// Edit the copy in projects/runelite-plugins/plugin/public-repo/, not the exported one.
+
+plugins {
+	id 'java'
+}
+
+repositories {
+	mavenLocal()
+	maven {
+		url = 'https://repo.runelite.net'
+		content {
+			includeGroupByRegex("net\\.runelite.*")
+		}
+	}
+	mavenCentral()
+}
+
+def runeLiteVersion = 'latest.release'
+
+dependencies {
+	compileOnly group: 'net.runelite', name: 'client', version: runeLiteVersion
+
+	compileOnly 'org.projectlombok:lombok:1.18.30'
+	annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+	testImplementation 'junit:junit:4.13.2'
+	testImplementation group: 'net.runelite', name: 'client', version: runeLiteVersion
+	testImplementation group: 'net.runelite', name: 'jshell', version: runeLiteVersion
+	testCompileOnly 'org.projectlombok:lombok:1.18.30'
+	testAnnotationProcessor 'org.projectlombok:lombok:1.18.30'
+}
+
+group = 'cc.embervale'
+version = '0.1.0'
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release.set(11)
+}
